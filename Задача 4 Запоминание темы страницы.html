@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задача 4: Запоминание темы страницы</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #fff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            color: black;
+            font-family: "Ubuntu", sans-serif;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            padding: 50px;
+            background-color: lightgray;
+            border-radius: 10px;
+            box-shadow: 3px 3px 10px gray;
+        }
+
+        button {
+            margin: 10px;
+            padding: 10px 20px;
+            font-size: 20px;
+            background-color: green;
+            border-radius: 10px;
+            color: #fff;
+            font-family: "Ubuntu", sans-serif;
+            cursor: pointer;
+        }
+
+
+        body.dark-theme {
+            background-color: #182123;
+            color: white;
+        }
+
+        body.dark-theme .container {
+            background-color: #222c31;
+            box-shadow: 3px 3px 10px black;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <p>Выбор темы страницы</p>
+        <div>
+            <button id="lightBtn">Светлая тема</button>
+            <button id="darkBtn">Тёмная тема</button>
+        </div>
+    </div>
+
+    <script>
+        const darkBtn = document.getElementById("darkBtn");
+        const lightBtn = document.getElementById("lightBtn");
+        const body = document.body;
+
+        if (localStorage.getItem("theme") === "dark") {
+            body.classList.add("dark-theme");
+        }
+
+        darkBtn.addEventListener("click", function() {
+            body.classList.add("dark-theme");
+            localStorage.setItem("theme", "dark");
+        });
+
+        lightBtn.addEventListener("click", function() {
+            body.classList.remove("dark-theme");
+            localStorage.setItem("theme", "light");
+        });
+    </script>
+</body>
+</html>

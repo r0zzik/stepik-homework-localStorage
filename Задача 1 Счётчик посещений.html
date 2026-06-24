@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задача 1: Счётчик посещений</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-size: 20px;
+            background-color: #182123;
+            color: #fff;
+            font-family: "Ubuntu", sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        div {
+            padding: 50px;
+            background-color: #222c31;
+            border-radius: 10px;
+            box-shadow: 3px 3px 10px black;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <p id="message">Добро пожаловать! Это ваш первый визит.</p>
+    </div>
+
+    <script>
+        const message = document.getElementById("message");
+        let count = localStorage.getItem("visits");
+
+        if (count === null) {
+            message.textContent = "Добро пожаловать! Это ваш первый визит.";
+            localStorage.setItem("visits", "0");
+        } else {
+            count = Number(count) + 1;
+            localStorage.setItem("visits", count);
+            message.textContent = `Вы посещали эту страницу ${count} раз.`;
+        }
+    </script>
+</body>
+</html>

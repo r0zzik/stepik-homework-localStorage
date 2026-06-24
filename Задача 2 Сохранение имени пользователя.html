@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задача 2: Сохранение имени пользователя</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-size: 20px;
+            background-color: #182123;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            padding: 50px;
+            background-color: #222c31;
+            border-radius: 10px;
+            box-shadow: 3px 3px 10px black;
+        }
+
+        p {
+            font-size: 24px;
+            color: #fff;
+            font-family: "Ubuntu", sans-serif;
+        }
+
+        input {
+            padding: 20px;
+            background-color: #323d4e;
+            width: 300px;
+            height: 50px;
+            font-family: "Ubuntu", sans-serif;
+            font-size: 24px;
+            color: #fff;
+            border-radius: 10px;
+            cursor: text;
+        }
+
+        button {
+            height: 40px;
+            width: 150px;
+            font-size: 20px;
+            background-color: green;
+            border-radius: 10px;
+            color: #fff;
+            font-family: "Ubuntu", sans-serif;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <form>
+        <p id="message">Введите имя пользователя</p>
+        <input id="nameInput" type="text" placeholder="Введите свое имя">
+        <button id="saveBtn" type="button">Сохранить</button>
+    </form>
+
+    <script>
+        const userName = localStorage.getItem("name");
+        const message = document.getElementById("message");
+        const input = document.querySelector("#nameInput");
+        const button = document.querySelector("#saveBtn");
+
+        if (userName) {
+            message.textContent = `С возвращением, ${userName}!`;
+            input.style.display = "none";
+            button.style.display = "none";
+
+        } else {
+            button.addEventListener("click", function() {
+                const name = input.value;
+
+                if (name.trim() === "") {
+                    return;
+                }
+                
+                localStorage.setItem("name", name);
+                message.textContent = `Привет, ${name}!`;
+                input.style.display = "none";
+                button.style.display = "none";
+            })
+        }
+    </script>
+</body>
+</html>
